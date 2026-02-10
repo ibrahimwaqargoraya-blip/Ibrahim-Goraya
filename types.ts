@@ -1,13 +1,29 @@
 
-export interface GeneratedImage {
+export interface Freelancer {
   id: string;
-  url: string;
-  prompt: string;
-  timestamp: number;
+  name: string;
+  role: string;
+  avatar: string;
+  rating: number;
+  reviews: number;
+  hourlyRate: number;
+  skills: string[];
+  verified: boolean;
 }
 
-export type AspectRatio = '1:1' | '16:9' | '9:16' | '4:3' | '3:4';
+export interface Category {
+  id: string;
+  title: string;
+  iconName: string;
+  jobCount: number;
+}
 
-export interface GenerationSettings {
-  aspectRatio: AspectRatio;
+export interface Job {
+  id: string;
+  title: string;
+  company: string;
+  type: 'Full-time' | 'Contract' | 'Part-time';
+  location: string;
+  salary: string;
+  postedAt: string;
 }
