@@ -1,69 +1,423 @@
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ur Own Images - AI Image Generator</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KFC - It's Finger Lickin' Good</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kfc: {
+                            red: '#e4002b',
+                            dark: '#202124',
+                            light: '#f9f9f9',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-      body {
-        font-family: 'Inter', sans-serif;
-        background-color: #030712;
-        color: #f9fafb;
-        margin: 0;
-        overflow-x: hidden;
-      }
-      h1, h2, h3, .font-outfit {
-        font-family: 'Outfit', sans-serif;
-      }
-      .glass {
-        background: rgba(255, 255, 255, 0.03);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      .shimmer {
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
-        background-size: 200% 100%;
-        animation: shimmer 2s infinite linear;
-      }
-      @keyframes shimmer {
-        0% { background-position: -200% 0; }
-        100% { background-position: 200% 0; }
-      }
-      /* Custom scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #030712;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #1f2937;
-        border-radius: 10px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #374151;
-      }
+        body {
+            background-color: #f9f9f9;
+        }
+        .cart-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            transition: opacity 0.3s ease;
+        }
+        .cart-sidebar {
+            transition: transform 0.3s ease;
+        }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "framer-motion": "https://esm.sh/framer-motion@^12.31.0"
-  }
-}
-</script>
 </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<body class="font-sans text-kfc-dark flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <!-- KFC Logo -->
+                <a href="#" class="text-kfc-red font-bold text-3xl italic tracking-tighter">KFC</a>
+                <nav class="hidden md:flex gap-6 font-bold text-gray-700">
+                    <a href="#menu" class="hover:text-kfc-red transition">Menu</a>
+                    <a href="#deals" class="hover:text-kfc-red transition">Deals</a>
+                    <a href="#about" class="hover:text-kfc-red transition">About Us</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative text-gray-700 hover:text-kfc-red transition p-2">
+                    <i class="fas fa-shopping-basket text-xl"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-kfc-red text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-kfc-red text-white py-20 px-4">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+            <div class="md:w-1/2 space-y-6">
+                <h1 class="text-5xl md:text-7xl font-bold uppercase italic leading-tight">It's Finger Lickin' Good</h1>
+                <p class="text-xl">Discover our legendary Original Recipe chicken, burgers, and more. Order now for pickup or delivery.</p>
+                <button onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})" class="bg-white text-kfc-red px-8 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-lg inline-block">
+                    Order Now
+                </button>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <!-- Placeholder for Hero Image -->
+                <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fried Chicken Bucket" class="rounded-xl shadow-2xl w-full max-w-md object-cover h-80 border-4 border-white">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <main id="menu" class="flex-grow container mx-auto px-4 py-16">
+        <h2 class="text-4xl font-bold mb-10 text-center uppercase italic">Our Menu</h2>
+
+        <!-- Categories -->
+        <div class="flex justify-center gap-4 mb-10 overflow-x-auto pb-4">
+            <button onclick="filterMenu('all')" class="bg-kfc-red text-white px-6 py-2 rounded-full font-bold whitespace-nowrap">All Items</button>
+            <button onclick="filterMenu('chicken')" class="bg-white text-gray-700 hover:bg-gray-100 px-6 py-2 rounded-full font-bold border border-gray-300 whitespace-nowrap">Chicken</button>
+            <button onclick="filterMenu('burgers')" class="bg-white text-gray-700 hover:bg-gray-100 px-6 py-2 rounded-full font-bold border border-gray-300 whitespace-nowrap">Burgers</button>
+            <button onclick="filterMenu('sides')" class="bg-white text-gray-700 hover:bg-gray-100 px-6 py-2 rounded-full font-bold border border-gray-300 whitespace-nowrap">Sides</button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Items injected via JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-kfc-dark text-white py-12 px-4 mt-auto">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-kfc-red font-bold text-3xl italic tracking-tighter mb-4">KFC</h3>
+                <p class="text-gray-400">Finger Lickin' Good food, delivered to your door.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase">Information</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase">Help</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Find a Store</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase">Follow Us</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition text-2xl"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition text-2xl"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition text-2xl"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
+            <p>&copy; 2024 KFC Clone. Educational purpose only.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 cart-overlay opacity-0 pointer-events-none z-[60]" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-2xl z-[70] cart-sidebar translate-x-full flex flex-col">
+        <div class="flex justify-between items-center p-6 border-b">
+            <h2 class="text-2xl font-bold uppercase italic">Your Basket</h2>
+            <button onclick="toggleCart()" class="text-gray-500 hover:text-kfc-red text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Cart items injected via JS -->
+            <div id="empty-cart-msg" class="text-center text-gray-500 mt-10">
+                <i class="fas fa-shopping-basket text-4xl mb-4 text-gray-300"></i>
+                <p>Your basket is empty. Add some finger lickin' good food!</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between items-center mb-4 text-lg font-bold">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button onclick="checkout()" id="checkout-btn" class="w-full bg-kfc-red text-white py-3 rounded-full font-bold text-lg hover:bg-red-700 transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[80] hidden flex justify-center items-center px-4">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full text-center">
+            <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 class="text-3xl font-bold mb-2 uppercase italic">Order Placed!</h2>
+            <p class="text-gray-600 mb-6">Thank you for your order. Your finger lickin' good food is being prepared.</p>
+            <p class="font-bold text-xl mb-8">Order ID: #<span id="order-id"></span></p>
+            <button onclick="closeCheckout()" class="bg-kfc-red text-white px-8 py-3 rounded-full font-bold hover:bg-red-700 transition w-full">
+                Back to Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic (Full Stack Simulation) -->
+    <script>
+        // Database simulation
+        const menuItems = [
+            { id: 1, name: "8pc Chicken Bucket", price: 24.99, category: "chicken", desc: "8 pieces of our Original Recipe chicken.", image: "https://images.unsplash.com/photo-1626082895617-2c6b45a0572e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" },
+            { id: 2, name: "Zinger Burger", price: 7.99, category: "burgers", desc: "Spicy crunch chicken breast fillet with lettuce and mayo.", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" },
+            { id: 3, name: "Original Recipe Burger", price: 6.99, category: "burgers", desc: "Original Recipe chicken breast fillet with lettuce and mayo.", image: "https://images.unsplash.com/photo-1610440042657-612c34d95e9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" },
+            { id: 4, name: "Popcorn Chicken", price: 5.99, category: "chicken", desc: "Bite-sized pieces of chicken coated in our signature seasoning.", image: "https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" },
+            { id: 5, name: "Large Fries", price: 3.99, category: "sides", desc: "Crispy golden fries with our signature seasoning.", image: "https://images.unsplash.com/photo-1573080496597-1a3f65e23631?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" },
+            { id: 6, name: "Gravy", price: 2.49, category: "sides", desc: "Our famous, rich and savory gravy.", image: "https://images.unsplash.com/photo-1645009825405-c49c7161b4ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" },
+            { id: 7, name: "Mashed Potatoes", price: 3.49, category: "sides", desc: "Creamy mashed potatoes.", image: "https://images.unsplash.com/photo-1615486171448-4fd9e63fb218?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" },
+            { id: 8, name: "Spicy Wings (6pc)", price: 8.99, category: "chicken", desc: "6 pieces of hot and spicy chicken wings.", image: "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" }
+        ];
+
+        // App State
+        let cart = [];
+        let currentFilter = 'all';
+
+        // DOM Elements
+        const menuGrid = document.getElementById('menu-grid');
+        const cartCount = document.getElementById('cart-count');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const emptyCartMsg = document.getElementById('empty-cart-msg');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const orderIdSpan = document.getElementById('order-id');
+
+        // Initialize App
+        function init() {
+            renderMenu();
+            loadCart();
+        }
+
+        // Render Menu Items
+        function renderMenu() {
+            menuGrid.innerHTML = '';
+
+            const filteredMenu = currentFilter === 'all'
+                ? menuItems
+                : menuItems.filter(item => item.category === currentFilter);
+
+            filteredMenu.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col h-full';
+                card.innerHTML = `
+                    <div class="h-48 overflow-hidden bg-gray-100">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">${item.name}</h3>
+                            <span class="font-bold text-kfc-red text-lg">$${item.price.toFixed(2)}</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 flex-grow">${item.desc}</p>
+                        <button onclick="addToCart(${item.id})" class="w-full bg-black text-white py-2 rounded-full font-bold hover:bg-gray-800 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-plus text-xs"></i> Add to Order
+                        </button>
+                    </div>
+                `;
+                menuGrid.appendChild(card);
+            });
+        }
+
+        // Filter Menu
+        function filterMenu(category) {
+            currentFilter = category;
+
+            // Update active button styling
+            const buttons = document.querySelectorAll('#menu button');
+            buttons.forEach(btn => {
+                if(btn.innerText.toLowerCase().includes(category === 'all' ? 'all' : category)) {
+                    btn.className = 'bg-kfc-red text-white px-6 py-2 rounded-full font-bold whitespace-nowrap';
+                } else {
+                    btn.className = 'bg-white text-gray-700 hover:bg-gray-100 px-6 py-2 rounded-full font-bold border border-gray-300 whitespace-nowrap';
+                }
+            });
+
+            renderMenu();
+        }
+
+        // Cart Functions
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id);
+            const existingItem = cart.find(i => i.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+
+            saveCart();
+            updateCartUI();
+
+            // Small animation feedback
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Added';
+            btn.classList.replace('bg-black', 'bg-green-600');
+            btn.classList.replace('hover:bg-gray-800', 'hover:bg-green-700');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.replace('bg-green-600', 'bg-black');
+                btn.classList.replace('hover:bg-green-700', 'hover:bg-gray-800');
+            }, 1000);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateQuantity(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    saveCart();
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            // Update Count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            // Update Items List
+            const existingItems = document.querySelectorAll('.cart-item-row');
+            existingItems.forEach(el => el.remove());
+
+            if (cart.length === 0) {
+                emptyCartMsg.style.display = 'block';
+                checkoutBtn.disabled = true;
+                cartTotal.textContent = '$0.00';
+                return;
+            }
+
+            emptyCartMsg.style.display = 'none';
+            checkoutBtn.disabled = false;
+
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const row = document.createElement('div');
+                row.className = 'cart-item-row flex justify-between items-center bg-white border rounded-lg p-3 shadow-sm';
+                row.innerHTML = `
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-gray-800 line-clamp-1">${item.name}</h4>
+                        <div class="text-kfc-red font-bold">$${(item.price * item.quantity).toFixed(2)}</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center bg-gray-100 rounded-full">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-kfc-red transition rounded-l-full">-</button>
+                            <span class="w-6 text-center font-bold text-sm">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-kfc-red transition rounded-r-full">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-500 transition">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(row);
+            });
+
+            cartTotal.textContent = '$' + total.toFixed(2);
+        }
+
+        function toggleCart() {
+            const isClosed = cartSidebar.classList.contains('translate-x-full');
+            if (isClosed) {
+                cartSidebar.classList.remove('translate-x-full');
+                cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            } else {
+                cartSidebar.classList.add('translate-x-full');
+                cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Backend Simulation (Checkout)
+        function checkout() {
+            if (cart.length === 0) return;
+
+            // Simulate API Call
+            checkoutBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            checkoutBtn.disabled = true;
+
+            setTimeout(() => {
+                // Generate fake order ID
+                const orderId = Math.floor(Math.random() * 900000) + 100000;
+                orderIdSpan.textContent = orderId;
+
+                // Clear cart
+                cart = [];
+                saveCart();
+                updateCartUI();
+
+                // Close cart sidebar and show success modal
+                toggleCart();
+                checkoutModal.classList.remove('hidden');
+
+                // Reset button
+                checkoutBtn.innerHTML = 'Checkout';
+                checkoutBtn.disabled = false;
+            }, 1500);
+        }
+
+        function closeCheckout() {
+            checkoutModal.classList.add('hidden');
+        }
+
+        // Local Storage
+        function saveCart() {
+            localStorage.setItem('kfc_cart', JSON.stringify(cart));
+        }
+
+        function loadCart() {
+            const savedCart = localStorage.getItem('kfc_cart');
+            if (savedCart) {
+                try {
+                    cart = JSON.parse(savedCart);
+                    updateCartUI();
+                } catch (e) {
+                    console.error("Error loading cart", e);
+                    cart = [];
+                }
+            }
+        }
+
+        // Start App
+        document.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
 </html>
